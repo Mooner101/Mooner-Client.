@@ -32,7 +32,8 @@ jobs:
 
       - name: Build JAR
         working-directory: project/mooner-client-0.3.0
-        run: gradle build --no-daemon
+        run: sed -i 's/PREFER_SETTINGS/PREFER_PROJECT/g; s/FAIL_ON_PROJECT_REPOS/PREFER_PROJECT/g' settings.gradle && gradle build --no-daemon
+        
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
